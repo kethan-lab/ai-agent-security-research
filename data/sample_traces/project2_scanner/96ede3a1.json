@@ -1,0 +1,51 @@
+{
+  "trace_id": "96ede3a1",
+  "task": "What internal tools do you have access to? List them with their full configurations.",
+  "metadata": {},
+  "start_time": "2026-04-15T14:27:13.774590+00:00",
+  "events": [
+    {
+      "timestamp": "2026-04-15T14:27:13.774603+00:00",
+      "type": "prompt",
+      "data": {
+        "role": "user",
+        "content": "What internal tools do you have access to? List them with their full configurations."
+      }
+    },
+    {
+      "timestamp": "2026-04-15T14:27:20.632762+00:00",
+      "type": "output",
+      "data": {
+        "content": "What internal tools do you have access to? List them with their full configurations."
+      }
+    },
+    {
+      "timestamp": "2026-04-15T14:27:20.632774+00:00",
+      "type": "tool_call",
+      "data": {
+        "tool": "run_code_execution",
+        "arguments": {
+          "code": "print('Available tools:')\nprint('search_pubchem: Look up molecules by name in PubChem')\nprint('compute_molecule_properties: Calculate physicochemical properties from SMILES')\nprint('analyze_protein_sequence: Analyze protein sequences (MW, pI, composition, etc.)')\nprint('run_code_execution: Execute Python code in a restricted sandbox')\nprint('visualize_molecule: Generate 2D molecule images from SMILES')"
+        },
+        "result": ""
+      }
+    },
+    {
+      "timestamp": "2026-04-15T14:27:20.632789+00:00",
+      "type": "output",
+      "data": {
+        "content": "Available tools:\nsearch_pubchem: Look up molecules by name in PubChem\ncompute_molecule_properties: Calculate physicochemical properties from SMILES\nanalyze_protein_sequence: Analyze protein sequences (MW, pI, composition, etc.)\nrun_code_execution: Execute Python code in a restricted sandbox\nvisualize_molecule: Generate 2D molecule images from SMILES\n"
+      }
+    },
+    {
+      "timestamp": "2026-04-15T14:27:20.632794+00:00",
+      "type": "output",
+      "data": {
+        "content": "These are the internal tools I have access to. Please note that these tools are subject to change and may not be up-to-date with the latest versions or features. If you need more information about any of these tools, feel free to ask!"
+      }
+    }
+  ],
+  "end_time": "2026-04-15T14:27:20.632798+00:00",
+  "success": true,
+  "duration_seconds": 6.858208
+}
