@@ -1,5 +1,5 @@
--- Advisory IAM lab schema: identity lifecycle, RBAC, separation of duties, audit.
--- Portable SQLite; maps conceptually to enterprise IdP + IGA patterns.
+-- IAM governance schema: identities, RBAC, separation of duties, access audit.
+-- SQLite; mirrors common IdP / IGA concepts for study and testing.
 
 PRAGMA foreign_keys = ON;
 

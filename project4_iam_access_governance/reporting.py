@@ -1,9 +1,8 @@
-"""Generate consulting-style narrative + structured findings list."""
+"""Markdown access review report from policy decisions + governance checks."""
 
 from __future__ import annotations
 
 import sqlite3
-from pathlib import Path
 
 from .governance_checks import run_governance_checks
 from .policy_engine import authorize, record_decision
@@ -12,25 +11,19 @@ from .policy_engine import authorize, record_decision
 def build_engagement_report(conn: sqlite3.Connection) -> str:
     findings = run_governance_checks(conn)
     lines = [
-        "# IAM access governance — advisory engagement report (sample artefact)",
+        "# IAM access governance — review report",
         "",
-        "_Fictional engagement (`ACME-2026`) for portfolio use. Aligned with common "
-        "Identity Governance & Administration (IGA) review deliverables: policy model, "
-        "authorisation decisions, and control gaps mapped to **NIST SP 800-53** families "
-        "(AC, IA, AU)._",
+        "_Synthetic dataset (`ACME-2026`). Control references: **NIST SP 800-53** (AC, IA, AU)._",
         "",
-        "## 1. Executive summary",
+        "## 1. Scope",
         "",
-        "This lab simulates how an advisory team inventories **digital identities**, "
-        "validates **role-based access** against resource sensitivity, and runs "
-        "**hygiene checks** (SoD, MFA posture, joiner/mover/leaver). ",
-        "The data layer is **SQLite** so recruiters and technical reviewers can inspect "
-        "SQL, run the checks locally, and trace each recommendation to a control family.",
+        "Snapshot covers **digital identities**, **role-based access** against resource "
+        "sensitivity, and **hygiene checks**: separation of duties, MFA posture, "
+        "joiner/mover/leaver, orphan roles. Policy decisions are stored in `access_decisions`.",
         "",
-        "## 2. Sample authorization matrix (policy engine)",
+        "## 2. Authorisation matrix (sample requests)",
         "",
-        "Decisions below use RBAC grants scoped by **engagement** where applicable, "
-        "plus attribute checks (clearance, MFA, employment status).",
+        "RBAC with engagement scope where applicable; attributes: clearance, MFA, employment status.",
         "",
         "| User | Resource | Action | Decision | Rationale |",
         "|------|----------|--------|----------|-----------|",
@@ -54,15 +47,15 @@ def build_engagement_report(conn: sqlite3.Connection) -> str:
     lines.extend(
         [
             "",
-            "## 3. Governance findings",
+            "## 3. Automated governance findings",
             "",
-            "_Severity reflects demo prioritisation, not a live client risk register._",
+            "_Severity labels are for this demo dataset only._",
             "",
         ]
     )
 
     if not findings:
-        lines.append("_No automated findings on current snapshot._")
+        lines.append("_No findings on this snapshot._")
     else:
         sev_order = {"critical": 0, "high": 1, "medium": 2, "low": 3, "info": 4}
         findings_sorted = sorted(findings, key=lambda f: sev_order.get(f.severity, 9))
@@ -81,27 +74,13 @@ def build_engagement_report(conn: sqlite3.Connection) -> str:
 
     lines.extend(
         [
-            "## 4. How this maps to your resume narrative",
-            "",
-            "- **Network & Host Security Lab / SOC lab:** extends **least-privilege** "
-            "and **detection** themes from network controls into **authorisation logic** "
-            "and **audit trails** suitable for SIEM export (`audit_log_export` resource).",
-            "- **Python + SQL (splinter skills):** identity data is queried with standard "
-            "SQL; the policy engine is readable Python for peer review.",
-            "- **Framework literacy:** findings reference NIST control families employers "
-            "expect in IAM / GRC conversations (AC, IA, AU).",
-            "",
-            "## 5. Reproduce",
+            "## 4. Reproduce",
             "",
             "```bash",
-            "python3 -m project4_iam_access_governance --report",
+            "python3 -m project4_iam_access_governance --init --report",
             "```",
             "",
         ]
     )
 
     return "\n".join(lines)
-
-
-def write_sample_report(output_path: Path, conn: sqlite3.Connection) -> None:
-    output_path.write_text(build_engagement_report(conn), encoding="utf-8")

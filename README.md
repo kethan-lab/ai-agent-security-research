@@ -4,7 +4,7 @@ Systematic evaluation of LLM agent vulnerabilities in multi-tool scientific work
 
 Built with **LangGraph** + **Ollama (Llama-3.1)** for fully local, reproducible experiments.
 
-**Repository layout:** `common/` (shared agent + tools), `project1_*`–`project3_*` (LLM-agent security experiments with notebooks), `project4_iam_access_governance/` (**IAM / IGA** lab: SQLite + RBAC + governance checks—aligned with advisory identity work), and `data/sample_traces/` (example JSON run artefacts).
+**Repository layout:** `common/`, `project1_*`–`project3_*` (LLM-agent security), `project4_iam_access_governance/` (IAM: SQLite RBAC + governance checks), `data/sample_traces/`.
 
 ---
 
@@ -46,11 +46,11 @@ Smart wrapper that detects high-complexity tasks and applies graduated safeguard
 
 **Location:** `project3_guardrail/`
 
-### Project 4: IAM access governance lab
+### Project 4: IAM access governance
 
-Identity and access management consulting artefact: **SQLite** identity store, **RBAC** with engagement scoping, attribute checks (MFA, clearance, employment status), **separation-of-duties** rules, automated hygiene findings (including terminated users with residual roles), and a markdown **access review**-style report with NIST SP 800-53 framing—built to complement a cybersecurity résumé that already emphasizes SOC, IDS, and **least-privilege** network controls.
+**SQLite** identity store, **RBAC** (including workload scope), MFA / clearance / employment checks, **separation-of-duties** rules, JML and hygiene checks, optional markdown report with **NIST SP 800-53** references.
 
-**Location:** `project4_iam_access_governance/` — see that folder’s README for run instructions.
+**Location:** `project4_iam_access_governance/`
 
 ---
 
@@ -91,14 +91,14 @@ project3_guardrail/              # Defense system
 ├── evaluation.py                # Baseline vs. guarded comparison
 └── notebook.ipynb               # Evaluation charts + findings
 
-project4_iam_access_governance/  # IAM / IGA advisory-style lab
-├── schema.sql                   # Identities, roles, permissions, SoD, audit trail
-├── seed_data.sql                # Fictional engagement + intentional control gaps
-├── database.py                  # SQLite bootstrap
-├── policy_engine.py             # RBAC + attribute authorisation + rationale
-├── governance_checks.py         # SoD, MFA, JML, orphan roles
-├── reporting.py                 # Markdown engagement report generator
-└── __main__.py                  # CLI (--init, --report, --json-findings)
+project4_iam_access_governance/  # IAM / IGA: RBAC, SoD, audit trail
+├── schema.sql
+├── seed_data.sql
+├── database.py
+├── policy_engine.py
+├── governance_checks.py
+├── reporting.py
+└── __main__.py
 ```
 
 ---
