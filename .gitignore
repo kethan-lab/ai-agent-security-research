@@ -33,3 +33,6 @@ guardrail_traces/
 # Local env / secrets
 .env
 .env.*
+
+# Local IAM lab database (regenerate with --init)
+project4_iam_access_governance/*.db
